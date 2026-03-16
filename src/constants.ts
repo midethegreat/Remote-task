@@ -1,79 +1,108 @@
-import { Property } from "./types";
+export interface Product {
+  id: string;
+  name: string;
+  priceMin: number;
+  priceMax: number;
+  image: string;
+  category: string;
+  description: string;
+  materialCare: string;
+  isSoldOut?: boolean;
+  discount?: number;
+}
 
-export const PROPERTIES: Property[] = [
+export interface Category {
+  id: string;
+  name: string;
+  image: string;
+}
+
+export interface Review {
+  id: string;
+  author: string;
+  text: string;
+  rating: number;
+}
+
+export const PRODUCTS: Product[] = [
   {
     id: '1',
-    title: 'Luxury 4 Bedroom Duplex',
-    location: 'Lekki Phase 1, Lagos',
-    price: 5500000,
-    type: 'Duplex',
-    bedrooms: 4,
-    bathrooms: 4,
-    images: ['https://picsum.photos/seed/lekki1/800/600', 'https://picsum.photos/seed/lekki2/800/600'],
-    description: 'A stunning modern duplex with state-of-the-art finishes, located in the heart of Lekki.',
-    amenities: ['Swimming Pool', 'Gym', '24/7 Security', 'Solar Power'],
-    featured: true
+    name: 'Sheets',
+    priceMin: 75000,
+    priceMax: 177000,
+    image: 'https://picsum.photos/seed/sheets1/600/600',
+    category: 'Bed',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent fringilla tincidunt tellus sit amet tempor. Integer aliquet risus vel ultrices faucibus.',
+    materialCare: 'Machine wash cold, tumble dry low. Do not bleach.',
+    discount: 30,
   },
   {
     id: '2',
-    title: 'Modern 2 Bedroom Apartment',
-    location: 'Maitama, Abuja',
-    price: 3500000,
-    type: 'Apartment',
-    bedrooms: 2,
-    bathrooms: 2,
-    images: ['https://picsum.photos/seed/abuja1/800/600'],
-    description: 'Elegant apartment in a serene neighborhood of Abuja, perfect for professionals.',
-    amenities: ['Elevator', 'Fenced', 'Water Treatment'],
-    featured: true
+    name: 'Blankets and throws',
+    priceMin: 75000,
+    priceMax: 177000,
+    image: 'https://picsum.photos/seed/blanket1/600/600',
+    category: 'Bed',
+    description: 'Cozy blankets for chilly nights.',
+    materialCare: 'Hand wash recommended.',
   },
   {
     id: '3',
-    title: 'Ocean View Penthouse',
-    location: 'Victoria Island, Lagos',
-    price: 12000000,
-    type: 'Penthouse',
-    bedrooms: 3,
-    bathrooms: 3,
-    images: ['https://picsum.photos/seed/vi1/800/600'],
-    description: 'Breathtaking views of the Atlantic Ocean from this premium penthouse.',
-    amenities: ['Ocean View', 'Private Elevator', 'Concierge'],
-    featured: true
+    name: 'Pillows',
+    priceMin: 75000,
+    priceMax: 177000,
+    image: 'https://picsum.photos/seed/pillow1/600/600',
+    category: 'Bed',
+    description: 'Soft and supportive pillows for a better sleep.',
+    materialCare: 'Spot clean only.',
+    discount: 30,
+    isSoldOut: true,
   },
   {
     id: '4',
-    title: 'Cozy Studio Apartment',
-    location: 'Yaba, Lagos',
-    price: 800000,
-    type: 'Studio',
-    bedrooms: 1,
-    bathrooms: 1,
-    images: ['https://picsum.photos/seed/yaba1/800/600'],
-    description: 'Perfect for students or young professionals in the tech hub of Lagos.',
-    amenities: ['High Speed Internet', 'Proximity to Tech Hubs'],
+    name: 'Comforters and duvets',
+    priceMin: 75000,
+    priceMax: 177000,
+    image: 'https://picsum.photos/seed/duvet1/600/600',
+    category: 'Bed',
+    description: 'Luxurious comforters for ultimate warmth.',
+    materialCare: 'Dry clean only.',
   },
   {
     id: '5',
-    title: 'Spacious 3 Bedroom Flat',
-    location: 'GRA, Port Harcourt',
-    price: 2500000,
-    type: 'Apartment',
-    bedrooms: 3,
-    bathrooms: 3,
-    images: ['https://picsum.photos/seed/ph1/800/600'],
-    description: 'Well-maintained flat in the prestigious GRA area of Port Harcourt.',
-    amenities: ['Spacious Compound', 'Quiet Neighborhood'],
+    name: 'Towels',
+    priceMin: 75000,
+    priceMax: 177000,
+    image: 'https://picsum.photos/seed/towel1/600/600',
+    category: 'Bath',
+    description: 'Absorbent and soft towels for your bathroom.',
+    materialCare: 'Machine wash warm.',
+    discount: 30,
   },
   {
     id: '6',
-    title: 'Contemporary 5 Bedroom Mansion',
-    location: 'Banana Island, Lagos',
-    price: 25000000,
-    type: 'Duplex',
-    bedrooms: 5,
-    bathrooms: 6,
-    images: ['https://picsum.photos/seed/banana1/800/600'],
-    description: 'The pinnacle of luxury living in Nigeria\'s most exclusive neighborhood.',
-    amenities: ['Private Cinema', 'Smart Home System', 'Infinity Pool'],
-  }
+    name: 'Mattress protectors',
+    priceMin: 75000,
+    priceMax: 177000,
+    image: 'https://picsum.photos/seed/mattress1/600/600',
+    category: 'Bed',
+    description: 'Protect your mattress from spills and allergens.',
+    materialCare: 'Machine wash cold.',
+  },
+];
+
+export const CATEGORIES: Category[] = [
+  { id: 'bath', name: 'Bath', image: 'https://picsum.photos/seed/bath-cat/400/400' },
+  { id: 'bed', name: 'Bed', image: 'https://picsum.photos/seed/bed-cat/400/400' },
+  { id: 'fragrances', name: 'Fragrances', image: 'https://picsum.photos/seed/fragrance-cat/400/400' },
+  { id: 'home-essentials', name: 'Home Essentials', image: 'https://picsum.photos/seed/home-cat/400/400' },
+];
+
+export const REVIEWS: Review[] = [
+  {
+    id: '1',
+    author: 'Sarah J.',
+    text: "Absolutely Love This Bedding Set! I recently purchased this bedding set and I couldn't be happier. The fabric is incredibly soft and breathable, making it perfect for a comfortable night's sleep. The colors are just as vibrant as shown online, and it really adds a cozy, stylish touch to my bedroom. It washed well with no fading or shrinkage. Great quality for the price — highly recommend!",
+    rating: 4,
+  },
 ];

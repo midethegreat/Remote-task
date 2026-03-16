@@ -2,28 +2,16 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", serif;
-  --font-display: "Space Grotesk", sans-serif;
-  
-  --color-brand-primary: #5A5A40; /* Olive */
-  --color-brand-secondary: #f5f5f0; /* Warm off-white */
-  --color-brand-accent: #D4A373; /* Earthy tan */
+  --font-serif: "Playfair Display", serif;
+  --color-primary: #6B2D4B;
+  --color-bg-main: #E5E5E5;
+  --color-card: #F5F5F5;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
-
-body {
-  @apply bg-brand-secondary text-slate-900 font-sans antialiased;
+@layer base {
+  body {
+    @apply bg-bg-main text-zinc-900 font-sans;
+  }
 }
 
-.serif {
-  @apply font-serif;
-}
-
-.display {
-  @apply font-display;
-}
-
-.glass {
-  @apply bg-white/70 backdrop-blur-md border border-white/20;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
